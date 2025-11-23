@@ -1,0 +1,199 @@
+{
+  "common": {
+    "appName": "ParkEase",
+    "tagline": "Malaysia's Premier Parking Booking System",
+    "loading": "Loading...",
+    "submit": "Submit",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "close": "Close",
+    "save": "Save",
+    "edit": "Edit",
+    "delete": "Delete",
+    "back": "Back",
+    "next": "Next",
+    "search": "Search",
+    "filter": "Filter",
+    "logout": "Logout",
+    "login": "Sign In",
+    "signup": "Sign Up",
+    "copyright": "© 2024 ParkEase Malaysia. All rights reserved."
+  },
+  "auth": {
+    "login": {
+      "title": "Welcome Back",
+      "subtitle": "Sign in to manage your parking bookings",
+      "email": "Email",
+      "emailPlaceholder": "your.email@example.com",
+      "password": "Password",
+      "passwordPlaceholder": "Enter your password",
+      "loginButton": "Sign In",
+      "demoButton": "Try Demo Account",
+      "noAccount": "Don't have an account?",
+      "signupLink": "Sign up",
+      "loggingIn": "Logging in...",
+      "loginSuccess": "Login successful!",
+      "loginFailed": "Login failed",
+      "fillAllFields": "Please fill in all fields"
+    },
+    "signup": {
+      "title": "Create Account",
+      "subtitle": "Fill in your details to get started",
+      "joinTagline": "Join Malaysia's Premier Parking Booking System",
+      "fullName": "Full Name",
+      "namePlaceholder": "Ahmad Rahman",
+      "email": "Email",
+      "emailPlaceholder": "your.email@example.com",
+      "phone": "Phone Number",
+      "phonePlaceholder": "+60 12-345 6789",
+      "password": "Password",
+      "passwordPlaceholder": "Min. 6 characters",
+      "confirmPassword": "Confirm Password",
+      "confirmPasswordPlaceholder": "Re-enter password",
+      "vehicleInfo": "Vehicle Information",
+      "plateNumber": "Plate Number",
+      "plateNumberPlaceholder": "WXY 1234",
+      "model": "Model",
+      "modelPlaceholder": "Toyota Camry",
+      "color": "Color",
+      "colorPlaceholder": "Silver",
+      "createButton": "Create Account",
+      "creatingAccount": "Creating your account...",
+      "haveAccount": "Already have an account?",
+      "signinLink": "Sign in",
+      "registrationSuccess": "Registration successful!",
+      "registrationFailed": "Registration failed",
+      "fixErrors": "Please fix the errors in the form",
+      "validation": {
+        "nameRequired": "Name is required",
+        "emailRequired": "Email is required",
+        "emailInvalid": "Email is invalid",
+        "phoneRequired": "Phone is required",
+        "phoneInvalid": "Phone number is invalid",
+        "passwordRequired": "Password is required",
+        "passwordTooShort": "Password must be at least 6 characters",
+        "passwordMismatch": "Passwords do not match",
+        "plateRequired": "Plate number is required",
+        "modelRequired": "Vehicle model is required",
+        "colorRequired": "Vehicle color is required"
+      }
+    }
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "welcome": "Welcome",
+    "tabs": {
+      "dashboard": "Dashboard",
+      "bookings": "My Bookings",
+      "analytics": "Analytics",
+      "profile": "Profile"
+    },
+    "parkingSlots": {
+      "title": "Available Parking Slots",
+      "subtitle": "Find and book your perfect parking spot",
+      "available": "Available",
+      "booked": "Booked",
+      "reserved": "Reserved",
+      "maintenance": "Maintenance",
+      "loading": "Loading parking slots...",
+      "floor": "Floor",
+      "pricePerHour": "RM {{price}}/hour",
+      "features": "Features",
+      "bookNow": "Book Now"
+    },
+    "bookings": {
+      "title": "My Bookings",
+      "subtitle": "View and manage your parking bookings",
+      "loading": "Loading bookings...",
+      "noBookings": "No bookings yet",
+      "bookSlot": "Book a Parking Slot",
+      "status": {
+        "active": "Active",
+        "completed": "Completed",
+        "cancelled": "Cancelled"
+      },
+      "details": {
+        "slot": "Slot",
+        "location": "Location",
+        "startTime": "Start Time",
+        "endTime": "End Time",
+        "duration": "Duration",
+        "amount": "Amount",
+        "refundable": "Refundable",
+        "nonRefundable": "Non-refundable"
+      },
+      "actions": {
+        "cancel": "Cancel Booking",
+        "viewDetails": "View Details"
+      },
+      "cancellation": {
+        "title": "Cancel Booking",
+        "reason": "Cancellation Reason",
+        "reasonPlaceholder": "Please provide a reason for cancellation",
+        "refundInfo": "Refund Information",
+        "originalAmount": "Original Amount",
+        "refundAmount": "Refund Amount",
+        "refundPercentage": "Refund Percentage",
+        "confirmCancel": "Confirm Cancellation",
+        "cancelSuccess": "Booking cancelled successfully",
+        "cancelFailed": "Failed to cancel booking",
+        "cannotCancel": "Cannot cancel booking within 2 hours of start time"
+      }
+    },
+    "analytics": {
+      "title": "Analytics & Insights",
+      "subtitle": "Track your booking history and refunds",
+      "totalBookings": "Total Bookings",
+      "activeBookings": "Active Bookings",
+      "completedBookings": "Completed Bookings",
+      "cancelledBookings": "Cancelled Bookings",
+      "totalRevenue": "Total Revenue",
+      "totalRefunds": "Total Refunds",
+      "averageDuration": "Average Duration",
+      "bookingTrends": "Booking Trends",
+      "refundTrends": "Refund Trends",
+      "statusDistribution": "Status Distribution"
+    },
+    "profile": {
+      "title": "My Profile",
+      "subtitle": "Manage your personal information and vehicle details",
+      "personalInfo": "Personal Information",
+      "vehicleInfo": "Vehicle Information",
+      "name": "Name",
+      "email": "Email",
+      "phone": "Phone",
+      "plateNumber": "Plate Number",
+      "model": "Model",
+      "color": "Color",
+      "memberSince": "Member Since",
+      "updateProfile": "Update Profile",
+      "updating": "Updating...",
+      "updateSuccess": "Profile updated successfully",
+      "updateFailed": "Failed to update profile"
+    }
+  },
+  "theme": {
+    "switchToLight": "Switch to Light Mode",
+    "switchToDark": "Switch to Dark Mode",
+    "changeColorTheme": "Change Color Theme",
+    "selectColorTheme": "Select Color Theme",
+    "themes": {
+      "ocean": "Ocean",
+      "forest": "Forest",
+      "sunset": "Sunset",
+      "midnight": "Midnight",
+      "neon": "Neon"
+    }
+  },
+  "language": {
+    "selectLanguage": "Select Language",
+    "english": "English",
+    "malay": "Bahasa Malaysia"
+  },
+  "toast": {
+    "success": "Success",
+    "error": "Error",
+    "warning": "Warning",
+    "info": "Information"
+  }
+}

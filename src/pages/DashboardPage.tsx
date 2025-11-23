@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import {
   LayoutDashboard,
   Car,
@@ -21,10 +22,13 @@ import AnalyticsCharts from '../components/dashboard/AnalyticsCharts';
 import UserProfile from '../components/profile/UserProfile';
 import Loading from '../components/common/Loading';
 import type { ParkingSlot, BookingAnalytics } from '../types';
+import ThemeSwitcher from '../components/common/ThemeSwitcher';
+import LanguageSwitcher from '../components/common/LanguageSwitcher';
 
 type TabType = 'dashboard' | 'bookings' | 'analytics' | 'profile';
 
 const DashboardPage = () => {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const dispatch = useAppDispatch();
   const { user, isAuthenticated } = useAppSelector((state) => state.auth);
@@ -46,7 +50,7 @@ const DashboardPage = () => {
 
   const handleLogout = async () => {
     await dispatch(logout());
-    dispatch(showToast({ message: 'Logged out successfully', type: 'info' }));
+    dispatch(showToast({ message: t('common.logout') + ' ' + t('toast.success').toLowerCase(), type: 'info' }));
     navigate('/login');
   };
 
@@ -94,10 +98,10 @@ const DashboardPage = () => {
   };
 
   const tabs = [
-    { id: 'dashboard' as TabType, label: 'Dashboard', icon: LayoutDashboard },
-    { id: 'bookings' as TabType, label: 'My Bookings', icon: History },
-    { id: 'analytics' as TabType, label: 'Analytics', icon: BarChart3 },
-    { id: 'profile' as TabType, label: 'Profile', icon: User },
+    { id: 'dashboard' as TabType, label: t('dashboard.tabs.dashboard'), icon: LayoutDashboard },
+    { id: 'bookings' as TabType, label: t('dashboard.tabs.bookings'), icon: History },
+    { id: 'analytics' as TabType, label: t('dashboard.tabs.analytics'), icon: BarChart3 },
+    { id: 'profile' as TabType, label: t('dashboard.tabs.profile'), icon: User },
   ];
 
   const renderContent = () => {
@@ -108,30 +112,30 @@ const DashboardPage = () => {
             <div className="flex items-center justify-between">
               <div>
                 <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">
-                  Available Parking Slots
+                  {t('dashboard.parkingSlots.title')}
                 </h1>
                 <p className="text-gray-600 dark:text-gray-300">
-                  Find and book your perfect parking spot
+                  {t('dashboard.parkingSlots.subtitle')}
                 </p>
               </div>
               <div className="flex items-center gap-2">
                 <div className="flex items-center gap-2 px-3 py-2 bg-green-100 dark:bg-green-900/30 rounded-lg">
                   <div className="w-3 h-3 bg-green-500 rounded-full"></div>
                   <span className="text-sm font-medium text-green-800 dark:text-green-200">
-                    Available
+                    {t('dashboard.parkingSlots.available')}
                   </span>
                 </div>
                 <div className="flex items-center gap-2 px-3 py-2 bg-red-100 dark:bg-red-900/30 rounded-lg">
                   <div className="w-3 h-3 bg-red-500 rounded-full"></div>
                   <span className="text-sm font-medium text-red-800 dark:text-red-200">
-                    Booked
+                    {t('dashboard.parkingSlots.booked')}
                   </span>
                 </div>
               </div>
             </div>
 
             {slotsLoading ? (
-              <Loading text="Loading parking slots..." />
+              <Loading text={t('dashboard.parkingSlots.loading')} />
             ) : (
               <ParkingSlotGrid
                 slots={filteredSlots}
@@ -147,24 +151,24 @@ const DashboardPage = () => {
           <div className="space-y-6">
             <div>
               <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">
-                My Bookings
+                {t('dashboard.bookings.title')}
               </h1>
               <p className="text-gray-600 dark:text-gray-300">
-                View and manage your parking bookings
+                {t('dashboard.bookings.subtitle')}
               </p>
             </div>
 
             {bookingsLoading ? (
-              <Loading text="Loading bookings..." />
+              <Loading text={t('dashboard.bookings.loading')} />
             ) : bookings.length === 0 ? (
               <div className="text-center py-16">
                 <Car className="w-16 h-16 text-gray-300 dark:text-gray-600 mx-auto mb-4" />
-                <p className="text-gray-500 dark:text-gray-400 text-lg">No bookings yet</p>
+                <p className="text-gray-500 dark:text-gray-400 text-lg">{t('dashboard.bookings.noBookings')}</p>
                 <button
                   onClick={() => setActiveTab('dashboard')}
                   className="btn-primary mt-4"
                 >
-                  Book a Parking Slot
+                  {t('dashboard.bookings.bookSlot')}
                 </button>
               </div>
             ) : (
@@ -182,10 +186,10 @@ const DashboardPage = () => {
           <div className="space-y-6">
             <div>
               <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">
-                Analytics & Insights
+                {t('dashboard.analytics.title')}
               </h1>
               <p className="text-gray-600 dark:text-gray-300">
-                Track your booking history and refunds
+                {t('dashboard.analytics.subtitle')}
               </p>
             </div>
             <AnalyticsCharts analytics={mockAnalytics} />
@@ -197,10 +201,10 @@ const DashboardPage = () => {
           <div className="space-y-6">
             <div>
               <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">
-                My Profile
+                {t('dashboard.profile.title')}
               </h1>
               <p className="text-gray-600 dark:text-gray-300">
-                Manage your personal information and vehicle details
+                {t('dashboard.profile.subtitle')}
               </p>
             </div>
             <UserProfile />
@@ -210,7 +214,7 @@ const DashboardPage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-50 via-blue-50 to-purple-50 dark:from-gray-900 dark:via-blue-950 dark:to-purple-950">
+    <div className="min-h-screen">
       {/* Header */}
       <header className="glass sticky top-0 z-40 border-b border-gray-200 dark:border-gray-700">
         <div className="container mx-auto px-4">
@@ -224,18 +228,20 @@ const DashboardPage = () => {
               </button>
               <div className="flex items-center gap-2">
                 <Car className="w-8 h-8 text-primary-500" />
-                <h1 className="text-2xl font-bold text-gradient">ParkEase</h1>
+                <h1 className="text-2xl font-bold text-gradient">{t('common.appName')}</h1>
               </div>
             </div>
 
             <div className="flex items-center gap-4">
+              <LanguageSwitcher />
+              <ThemeSwitcher />
               <div className="text-right hidden sm:block">
                 <p className="font-semibold text-gray-900 dark:text-white">{user?.name}</p>
                 <p className="text-sm text-gray-600 dark:text-gray-400">{user?.email}</p>
               </div>
               <button onClick={handleLogout} className="btn-outline flex items-center gap-2">
                 <LogOut className="w-4 h-4" />
-                <span className="hidden sm:inline">Logout</span>
+                <span className="hidden sm:inline">{t('common.logout')}</span>
               </button>
             </div>
           </div>

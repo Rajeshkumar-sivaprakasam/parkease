@@ -107,24 +107,17 @@ export interface ApiResponse<T> {
 
 export interface ApiError {
   message: string;
-  code: string;
-  details?: any;
+  timestamp: string;
+  read: boolean;
 }
 
-// UI State Types
+export type ColorTheme = "ocean" | "forest" | "sunset" | "midnight" | "neon";
+
 export interface UIState {
   theme: "light" | "dark";
+  colorTheme: ColorTheme;
   sidebarOpen: boolean;
   modalOpen: boolean;
   toastMessage: string | null;
   toastType: "success" | "error" | "warning" | "info" | null;
-}
-
-// Notification Types
-export interface Notification {
-  id: string;
-  type: "success" | "error" | "warning" | "info";
-  message: string;
-  timestamp: string;
-  read: boolean;
 }

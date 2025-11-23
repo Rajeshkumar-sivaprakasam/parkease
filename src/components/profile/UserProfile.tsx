@@ -1,10 +1,12 @@
 import { useState } from 'react';
 import { User, Mail, Phone, Car, Edit2, Save, X } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { useAppSelector, useAppDispatch } from '../../store/hooks';
 import { updateProfile } from '../../store/slices/authSlice';
 import { showToast } from '../../store/slices/uiSlice';
 
 const UserProfile = () => {
+  const { t } = useTranslation();
   const dispatch = useAppDispatch();
   const { user, isLoading } = useAppSelector((state) => state.auth);
   const [isEditing, setIsEditing] = useState(false);
@@ -34,15 +36,16 @@ const UserProfile = () => {
       ).unwrap();
       dispatch(
         showToast({
-          message: 'Profile updated successfully!',
+          message: t('dashboard.profile.updateSuccess'),
           type: 'success',
         })
       );
       setIsEditing(false);
-    } catch (error: any) {
+    } catch (error: unknown) {
+      const err = error as string;
       dispatch(
         showToast({
-          message: error || 'Failed to update profile',
+          message: err || t('dashboard.profile.updateFailed'),
           type: 'error',
         })
       );
@@ -66,14 +69,14 @@ const UserProfile = () => {
   return (
     <div className="card-gradient">
       <div className="flex items-center justify-between mb-6">
-        <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Profile Information</h2>
+        <h2 className="text-2xl font-bold text-gray-900 dark:text-white">{t('dashboard.profile.title')}</h2>
         {!isEditing ? (
           <button
             onClick={() => setIsEditing(true)}
             className="btn-outline flex items-center gap-2"
           >
             <Edit2 className="w-4 h-4" />
-            Edit Profile
+            {t('common.edit')} {t('dashboard.profile.title')}
           </button>
         ) : (
           <div className="flex gap-2">
@@ -82,7 +85,7 @@ const UserProfile = () => {
               className="px-4 py-2 rounded-lg border-2 border-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors flex items-center gap-2"
             >
               <X className="w-4 h-4" />
-              Cancel
+              {t('common.cancel')}
             </button>
             <button
               onClick={handleSubmit}
@@ -90,7 +93,7 @@ const UserProfile = () => {
               className="btn-primary flex items-center gap-2"
             >
               <Save className="w-4 h-4" />
-              Save Changes
+              {t('common.save')} {t('common.submit')}
             </button>
           </div>
         )}
@@ -101,12 +104,12 @@ const UserProfile = () => {
         <div>
           <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
             <User className="w-5 h-5 text-primary-500" />
-            Personal Information
+            {t('dashboard.profile.personalInfo')}
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
               <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                Full Name
+                {t('dashboard.profile.name')}
               </label>
               {isEditing ? (
                 <input
@@ -123,7 +126,7 @@ const UserProfile = () => {
             <div>
               <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                 <Mail className="w-4 h-4 inline mr-1" />
-                Email
+                {t('dashboard.profile.email')}
               </label>
               {isEditing ? (
                 <input
@@ -140,7 +143,7 @@ const UserProfile = () => {
             <div>
               <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                 <Phone className="w-4 h-4 inline mr-1" />
-                Phone Number
+                {t('dashboard.profile.phone')}
               </label>
               {isEditing ? (
                 <input
@@ -160,12 +163,12 @@ const UserProfile = () => {
         <div className="pt-6 border-t border-gray-200 dark:border-gray-700">
           <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
             <Car className="w-5 h-5 text-primary-500" />
-            Vehicle Details
+            {t('dashboard.profile.vehicleInfo')}
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div>
               <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                License Plate
+                {t('dashboard.profile.plateNumber')}
               </label>
               {isEditing ? (
                 <input
@@ -184,7 +187,7 @@ const UserProfile = () => {
 
             <div>
               <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                Vehicle Model
+                {t('dashboard.profile.model')}
               </label>
               {isEditing ? (
                 <input
@@ -201,7 +204,7 @@ const UserProfile = () => {
 
             <div>
               <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                Vehicle Color
+                {t('dashboard.profile.color')}
               </label>
               {isEditing ? (
                 <input

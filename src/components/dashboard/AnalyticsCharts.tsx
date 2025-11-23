@@ -1,4 +1,6 @@
 import { Line, Bar, Pie } from 'react-chartjs-2';
+import { useTranslation } from 'react-i18next';
+import { theme } from '../../theme';
 import {
   Chart as ChartJS,
   CategoryScale,
@@ -34,15 +36,17 @@ interface AnalyticsChartsProps {
 }
 
 const AnalyticsCharts = ({ analytics }: AnalyticsChartsProps) => {
+  const { t } = useTranslation();
+
   // Booking Trends Line Chart
   const bookingTrendsData = {
     labels: analytics.bookingTrends.map((t) => t.date),
     datasets: [
       {
-        label: 'Bookings',
+        label: t('dashboard.analytics.bookingTrends'),
         data: analytics.bookingTrends.map((t) => t.count),
-        borderColor: 'rgb(14, 165, 233)',
-        backgroundColor: 'rgba(14, 165, 233, 0.1)',
+        borderColor: theme.chart.bookingTrendLine,
+        backgroundColor: `${theme.chart.bookingTrendLine}33`, // 20% opacity
         fill: true,
         tension: 0.4,
       },
@@ -54,10 +58,10 @@ const AnalyticsCharts = ({ analytics }: AnalyticsChartsProps) => {
     labels: analytics.refundTrends.map((t) => t.date),
     datasets: [
       {
-        label: 'Refund Amount (MYR)',
+        label: t('dashboard.analytics.refundTrends'),
         data: analytics.refundTrends.map((t) => t.amount),
-        backgroundColor: 'rgba(239, 68, 68, 0.7)',
-        borderColor: 'rgb(239, 68, 68)',
+        backgroundColor: `${theme.chart.refundBar}70`, // 70% opacity
+        borderColor: theme.chart.refundBar,
         borderWidth: 2,
       },
     ],
@@ -69,12 +73,8 @@ const AnalyticsCharts = ({ analytics }: AnalyticsChartsProps) => {
     datasets: [
       {
         data: analytics.statusDistribution.map((s) => s.count),
-        backgroundColor: [
-          'rgba(34, 197, 94, 0.8)',
-          'rgba(59, 130, 246, 0.8)',
-          'rgba(239, 68, 68, 0.8)',
-        ],
-        borderColor: ['rgb(34, 197, 94)', 'rgb(59, 130, 246)', 'rgb(239, 68, 68)'],
+        backgroundColor: theme.chart.statusDistribution,
+        borderColor: theme.chart.statusDistribution,
         borderWidth: 2,
       },
     ],
@@ -94,20 +94,20 @@ const AnalyticsCharts = ({ analytics }: AnalyticsChartsProps) => {
     <div className="space-y-6">
       {/* Stats Cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="card bg-gradient-to-br from-green-500 to-green-600 text-white">
-          <h3 className="text-sm font-semibold opacity-90 mb-1">Total Bookings</h3>
+        <div className={`card bg-gradient-to-br ${theme.cardBackgrounds.totalBookings.light} dark:${theme.cardBackgrounds.totalBookings.dark} text-white`}>
+          <h3 className="text-sm font-semibold opacity-90 mb-1">{t('dashboard.analytics.totalBookings')}</h3>
           <p className="text-3xl font-bold">{analytics.totalBookings}</p>
         </div>
-        <div className="card bg-gradient-to-br from-blue-500 to-blue-600 text-white">
-          <h3 className="text-sm font-semibold opacity-90 mb-1">Active Bookings</h3>
+        <div className={`card bg-gradient-to-br ${theme.cardBackgrounds.activeBookings.light} dark:${theme.cardBackgrounds.activeBookings.dark} text-white`}>
+          <h3 className="text-sm font-semibold opacity-90 mb-1">{t('dashboard.analytics.activeBookings')}</h3>
           <p className="text-3xl font-bold">{analytics.activeBookings}</p>
         </div>
-        <div className="card bg-gradient-to-br from-purple-500 to-purple-600 text-white">
-          <h3 className="text-sm font-semibold opacity-90 mb-1">Total Revenue</h3>
+        <div className={`card bg-gradient-to-br ${theme.cardBackgrounds.totalRevenue.light} dark:${theme.cardBackgrounds.totalRevenue.dark} text-white`}>
+          <h3 className="text-sm font-semibold opacity-90 mb-1">{t('dashboard.analytics.totalRevenue')}</h3>
           <p className="text-3xl font-bold">{formatCurrency(analytics.totalRevenue)}</p>
         </div>
-        <div className="card bg-gradient-to-br from-red-500 to-red-600 text-white">
-          <h3 className="text-sm font-semibold opacity-90 mb-1">Total Refunds</h3>
+        <div className={`card bg-gradient-to-br ${theme.cardBackgrounds.totalRefunds.light} dark:${theme.cardBackgrounds.totalRefunds.dark} text-white`}>
+          <h3 className="text-sm font-semibold opacity-90 mb-1">{t('dashboard.analytics.totalRefunds')}</h3>
           <p className="text-3xl font-bold">{formatCurrency(analytics.totalRefunds)}</p>
         </div>
       </div>
@@ -117,7 +117,7 @@ const AnalyticsCharts = ({ analytics }: AnalyticsChartsProps) => {
         {/* Booking Trends */}
         <div className="card">
           <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-4">
-            Booking Trends
+            {t('dashboard.analytics.bookingTrends')}
           </h3>
           <div className="h-64">
             <Line data={bookingTrendsData} options={chartOptions} />
@@ -127,7 +127,7 @@ const AnalyticsCharts = ({ analytics }: AnalyticsChartsProps) => {
         {/* Status Distribution */}
         <div className="card">
           <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-4">
-            Booking Status Distribution
+            {t('dashboard.analytics.statusDistribution')}
           </h3>
           <div className="h-64">
             <Pie data={statusDistributionData} options={chartOptions} />
@@ -137,7 +137,7 @@ const AnalyticsCharts = ({ analytics }: AnalyticsChartsProps) => {
         {/* Refund Trends */}
         <div className="card lg:col-span-2">
           <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-4">
-            Refund Trends
+            {t('dashboard.analytics.refundTrends')}
           </h3>
           <div className="h-64">
             <Bar data={refundTrendsData} options={chartOptions} />

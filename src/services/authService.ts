@@ -51,6 +51,43 @@ export const login = async (credentials: {
     }
   }
   return response.data;
+  return response.data;
+};
+
+export const register = async (userData: {
+  name: string;
+  email: string;
+  phone: string;
+  password: string;
+  vehicleDetails: {
+    plateNumber: string;
+    model: string;
+    color: string;
+  };
+}): Promise<ApiResponse<User>> => {
+  if (USE_MOCK_DATA) {
+    await delay(1000);
+    const newUser: User = {
+      id: Math.random().toString(36).substr(2, 9),
+      name: userData.name,
+      email: userData.email,
+      phone: userData.phone,
+      vehicleDetails: userData.vehicleDetails,
+      createdAt: new Date().toISOString(),
+    };
+
+    return {
+      success: true,
+      data: newUser,
+      message: "Registration successful",
+    };
+  }
+
+  const response = await api.post<ApiResponse<User>>(
+    "/auth/register",
+    userData
+  );
+  return response.data;
 };
 
 export const logout = async (): Promise<void> => {

@@ -1,0 +1,199 @@
+{
+  "common": {
+    "appName": "ParkEase",
+    "tagline": "Sistem Tempahan Parkir Terkemuka Malaysia",
+    "loading": "Memuatkan...",
+    "submit": "Hantar",
+    "cancel": "Batal",
+    "confirm": "Sahkan",
+    "close": "Tutup",
+    "save": "Simpan",
+    "edit": "Sunting",
+    "delete": "Padam",
+    "back": "Kembali",
+    "next": "Seterusnya",
+    "search": "Cari",
+    "filter": "Tapis",
+    "logout": "Log Keluar",
+    "login": "Log Masuk",
+    "signup": "Daftar",
+    "copyright": "© 2024 ParkEase Malaysia. Hak cipta terpelihara."
+  },
+  "auth": {
+    "login": {
+      "title": "Selamat Kembali",
+      "subtitle": "Log masuk untuk mengurus tempahan parkir anda",
+      "email": "E-mel",
+      "emailPlaceholder": "emel.anda@contoh.com",
+      "password": "Kata Laluan",
+      "passwordPlaceholder": "Masukkan kata laluan anda",
+      "loginButton": "Log Masuk",
+      "demoButton": "Cuba Akaun Demo",
+      "noAccount": "Belum mempunyai akaun?",
+      "signupLink": "Daftar",
+      "loggingIn": "Sedang log masuk...",
+      "loginSuccess": "Log masuk berjaya!",
+      "loginFailed": "Log masuk gagal",
+      "fillAllFields": "Sila isi semua medan"
+    },
+    "signup": {
+      "title": "Cipta Akaun",
+      "subtitle": "Isi butiran anda untuk bermula",
+      "joinTagline": "Sertai Sistem Tempahan Parkir Terkemuka Malaysia",
+      "fullName": "Nama Penuh",
+      "namePlaceholder": "Ahmad Rahman",
+      "email": "E-mel",
+      "emailPlaceholder": "emel.anda@contoh.com",
+      "phone": "Nombor Telefon",
+      "phonePlaceholder": "+60 12-345 6789",
+      "password": "Kata Laluan",
+      "passwordPlaceholder": "Min. 6 aksara",
+      "confirmPassword": "Sahkan Kata Laluan",
+      "confirmPasswordPlaceholder": "Masukkan semula kata laluan",
+      "vehicleInfo": "Maklumat Kenderaan",
+      "plateNumber": "Nombor Plat",
+      "plateNumberPlaceholder": "WXY 1234",
+      "model": "Model",
+      "modelPlaceholder": "Toyota Camry",
+      "color": "Warna",
+      "colorPlaceholder": "Perak",
+      "createButton": "Cipta Akaun",
+      "creatingAccount": "Mencipta akaun anda...",
+      "haveAccount": "Sudah mempunyai akaun?",
+      "signinLink": "Log masuk",
+      "registrationSuccess": "Pendaftaran berjaya!",
+      "registrationFailed": "Pendaftaran gagal",
+      "fixErrors": "Sila betulkan ralat dalam borang",
+      "validation": {
+        "nameRequired": "Nama diperlukan",
+        "emailRequired": "E-mel diperlukan",
+        "emailInvalid": "E-mel tidak sah",
+        "phoneRequired": "Nombor telefon diperlukan",
+        "phoneInvalid": "Nombor telefon tidak sah",
+        "passwordRequired": "Kata laluan diperlukan",
+        "passwordTooShort": "Kata laluan mestilah sekurang-kurangnya 6 aksara",
+        "passwordMismatch": "Kata laluan tidak sepadan",
+        "plateRequired": "Nombor plat diperlukan",
+        "modelRequired": "Model kenderaan diperlukan",
+        "colorRequired": "Warna kenderaan diperlukan"
+      }
+    }
+  },
+  "dashboard": {
+    "title": "Papan Pemuka",
+    "welcome": "Selamat Datang",
+    "tabs": {
+      "dashboard": "Papan Pemuka",
+      "bookings": "Tempahan Saya",
+      "analytics": "Analitik",
+      "profile": "Profil"
+    },
+    "parkingSlots": {
+      "title": "Slot Parkir Tersedia",
+      "subtitle": "Cari dan tempah tempat parkir yang sesuai",
+      "available": "Tersedia",
+      "booked": "Ditempah",
+      "reserved": "Terpelihara",
+      "maintenance": "Penyelenggaraan",
+      "loading": "Memuatkan slot parkir...",
+      "floor": "Tingkat",
+      "pricePerHour": "RM {{price}}/jam",
+      "features": "Ciri-ciri",
+      "bookNow": "Tempah Sekarang"
+    },
+    "bookings": {
+      "title": "Tempahan Saya",
+      "subtitle": "Lihat dan urus tempahan parkir anda",
+      "loading": "Memuatkan tempahan...",
+      "noBookings": "Tiada tempahan lagi",
+      "bookSlot": "Tempah Slot Parkir",
+      "status": {
+        "active": "Aktif",
+        "completed": "Selesai",
+        "cancelled": "Dibatalkan"
+      },
+      "details": {
+        "slot": "Slot",
+        "location": "Lokasi",
+        "startTime": "Masa Mula",
+        "endTime": "Masa Tamat",
+        "duration": "Tempoh",
+        "amount": "Jumlah",
+        "refundable": "Boleh Dikembalikan",
+        "nonRefundable": "Tidak Boleh Dikembalikan"
+      },
+      "actions": {
+        "cancel": "Batal Tempahan",
+        "viewDetails": "Lihat Butiran"
+      },
+      "cancellation": {
+        "title": "Batal Tempahan",
+        "reason": "Sebab Pembatalan",
+        "reasonPlaceholder": "Sila berikan sebab untuk pembatalan",
+        "refundInfo": "Maklumat Bayaran Balik",
+        "originalAmount": "Jumlah Asal",
+        "refundAmount": "Jumlah Bayaran Balik",
+        "refundPercentage": "Peratusan Bayaran Balik",
+        "confirmCancel": "Sahkan Pembatalan",
+        "cancelSuccess": "Tempahan berjaya dibatalkan",
+        "cancelFailed": "Gagal membatalkan tempahan",
+        "cannotCancel": "Tidak boleh membatalkan tempahan dalam masa 2 jam sebelum masa mula"
+      }
+    },
+    "analytics": {
+      "title": "Analitik & Pandangan",
+      "subtitle": "Jejaki sejarah tempahan dan bayaran balik anda",
+      "totalBookings": "Jumlah Tempahan",
+      "activeBookings": "Tempahan Aktif",
+      "completedBookings": "Tempahan Selesai",
+      "cancelledBookings": "Tempahan Dibatalkan",
+      "totalRevenue": "Jumlah Hasil",
+      "totalRefunds": "Jumlah Bayaran Balik",
+      "averageDuration": "Purata Tempoh",
+      "bookingTrends": "Trend Tempahan",
+      "refundTrends": "Trend Bayaran Balik",
+      "statusDistribution": "Taburan Status"
+    },
+    "profile": {
+      "title": "Profil Saya",
+      "subtitle": "Urus maklumat peribadi dan kenderaan anda",
+      "personalInfo": "Maklumat Peribadi",
+      "vehicleInfo": "Maklumat Kenderaan",
+      "name": "Nama",
+      "email": "E-mel",
+      "phone": "Telefon",
+      "plateNumber": "Nombor Plat",
+      "model": "Model",
+      "color": "Warna",
+      "memberSince": "Ahli Sejak",
+      "updateProfile": "Kemas Kini Profil",
+      "updating": "Mengemas kini...",
+      "updateSuccess": "Profil berjaya dikemas kini",
+      "updateFailed": "Gagal mengemas kini profil"
+    }
+  },
+  "theme": {
+    "switchToLight": "Tukar ke Mod Cerah",
+    "switchToDark": "Tukar ke Mod Gelap",
+    "changeColorTheme": "Tukar Tema Warna",
+    "selectColorTheme": "Pilih Tema Warna",
+    "themes": {
+      "ocean": "Lautan",
+      "forest": "Hutan",
+      "sunset": "Senja",
+      "midnight": "Tengah Malam",
+      "neon": "Neon"
+    }
+  },
+  "language": {
+    "selectLanguage": "Pilih Bahasa",
+    "english": "English",
+    "malay": "Bahasa Malaysia"
+  },
+  "toast": {
+    "success": "Berjaya",
+    "error": "Ralat",
+    "warning": "Amaran",
+    "info": "Maklumat"
+  }
+}

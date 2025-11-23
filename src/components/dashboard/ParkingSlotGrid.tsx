@@ -1,4 +1,5 @@
 import { MapPin, DollarSign, Car } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import type { ParkingSlot } from '../../types';
 import { formatCurrency } from '../../utils/formatters';
 import { motion } from 'framer-motion';
@@ -10,6 +11,7 @@ interface ParkingSlotGridProps {
 }
 
 const ParkingSlotGrid = ({ slots, onSlotSelect, selectedSlotId }: ParkingSlotGridProps) => {
+  const { t } = useTranslation();
   const getSlotStyle = (status: ParkingSlot['status']) => {
     switch (status) {
       case 'available':
@@ -26,14 +28,20 @@ const ParkingSlotGrid = ({ slots, onSlotSelect, selectedSlotId }: ParkingSlotGri
   };
 
   const getStatusLabel = (status: ParkingSlot['status']) => {
-    return status.charAt(0).toUpperCase() + status.slice(1);
+    const statusMap: Record<ParkingSlot['status'], string> = {
+      available: t('dashboard.parkingSlots.available'),
+      booked: t('dashboard.parkingSlots.booked'),
+      reserved: t('dashboard.parkingSlots.reserved'),
+      maintenance: t('dashboard.parkingSlots.maintenance'),
+    };
+    return statusMap[status] || status;
   };
 
   if (slots.length === 0) {
     return (
       <div className="text-center py-16">
         <Car className="w-16 h-16 text-gray-300 dark:text-gray-600 mx-auto mb-4" />
-        <p className="text-gray-500 dark:text-gray-400 text-lg">No parking slots available</p>
+        <p className="text-gray-500 dark:text-gray-400 text-lg">{t('dashboard.parkingSlots.loading')}</p>
       </div>
     );
   }
@@ -78,7 +86,7 @@ const ParkingSlotGrid = ({ slots, onSlotSelect, selectedSlotId }: ParkingSlotGri
               <Car className="w-5 h-5" />
               <h3 className="text-xl font-bold">{slot.slotNumber}</h3>
             </div>
-            <p className="text-sm opacity-90">Floor {slot.floor}</p>
+            <p className="text-sm opacity-90">{t('dashboard.parkingSlots.floor')} {slot.floor}</p>
           </div>
 
           {/* Location */}

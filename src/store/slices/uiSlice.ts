@@ -1,9 +1,10 @@
 import { createSlice } from "@reduxjs/toolkit";
 import type { PayloadAction } from "@reduxjs/toolkit";
-import type { UIState } from "../../types";
+import type { UIState, ColorTheme } from "../../types";
 
 const initialState: UIState = {
   theme: "light",
+  colorTheme: "ocean",
   sidebarOpen: true,
   modalOpen: false,
   toastMessage: null,
@@ -19,6 +20,9 @@ const uiSlice = createSlice({
     },
     setTheme: (state, action: PayloadAction<"light" | "dark">) => {
       state.theme = action.payload;
+    },
+    setColorTheme: (state, action: PayloadAction<ColorTheme>) => {
+      state.colorTheme = action.payload;
     },
     toggleSidebar: (state) => {
       state.sidebarOpen = !state.sidebarOpen;
@@ -49,6 +53,7 @@ const uiSlice = createSlice({
 export const {
   toggleTheme,
   setTheme,
+  setColorTheme,
   toggleSidebar,
   setSidebarOpen,
   setModalOpen,
